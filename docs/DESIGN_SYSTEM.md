@@ -34,6 +34,7 @@ All in `v3/tokens.css`, declared in `@theme static`. Tailwind v4 turns them into
 - Colour: `--color-page`, `--color-page-alt`, `--color-surface`, `--color-ink`, `--color-muted`, `--color-line`,
   `--color-brand` (`#55a1f5`), `--color-brand-ink`, `--color-on-brand` (text on the blue, `#141413`),
   `--color-navbar-*` (theme-specific navbar surface, text, active state and hover),
+  `--color-learn-more-hover-*` (theme-specific button sweep and foreground),
   `--color-action-blue`, `--color-night` (the black blocks).
 - Fonts: `--font-sans` (Geist, local), `--font-serif` (Source Serif 4; change the serif in that one line).
 - Radius: `--radius-sharp` (2 px) and `--radius-small` (4 px) for the editorial look; `--radius-pill` for the navbar
@@ -67,7 +68,8 @@ All in `v3/tokens.css`, declared in `@theme static`. Tailwind v4 turns them into
   button. It renders an `<a>` when given `href`, otherwise a `<button>`.
 - **Navbar**: its surface and text use theme-specific colours for readable contrast: white on a deeper blue in light mode,
   dark text on the existing bright blue in dark mode. The active tab follows the same contrast rule. On the homepage it
-  grows out of the "Learn more" button (`MorphNavbar`); on mobile and tablet it is a compact menu (`CompactMenu`).
+  grows out of the "Learn more" button (`MorphNavbar`); the light-theme hover sweeps a darker blue under white text, while
+  the dark theme keeps its white sweep and dark text. On mobile and tablet it is a compact menu (`CompactMenu`).
 - **Cards**: thin line, sharp corners, serif title, rectangular domain label. A "stretched link" (`::after`) makes
   the whole card clickable, so its focus ring is drawn on `::after` too.
 - **Icons**: `react-icons/fi` for UI icons.
