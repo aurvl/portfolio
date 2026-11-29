@@ -83,7 +83,8 @@
 }
 
 :root {
-  --navbar-learn-more-hover-background: linear-gradient(#0b3d75, #0b3d75);
+  /* Le hover clair reprend le fond de page sombre ; le texte blanc reste lisible pendant le balayage. */
+  --navbar-learn-more-hover-background: linear-gradient(#121418, #121418);
   --navbar-learn-more-hover-foreground: #ffffff;
 }
 
