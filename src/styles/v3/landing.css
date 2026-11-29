@@ -132,7 +132,7 @@ html.snap-home footer {
    Le fond est une image dont on anime la largeur : background-size 0 % → 100 %. La navbar et son bouton équivalent partagent l'effet. */
 .site-nav__learn,
 .landing-hero__cta {
-  background-image: var(--color-learn-more-hover-background);
+  background-image: var(--navbar-learn-more-hover-background);
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 0% 100%;
@@ -143,7 +143,7 @@ html.snap-home footer {
 .site-nav__learn:focus-visible,
 .landing-hero__cta:hover,
 .landing-hero__cta:focus-visible {
-  color: var(--color-learn-more-hover-foreground);
+  color: var(--navbar-learn-more-hover-foreground);
   background-size: 100% 100%;
 }
 
