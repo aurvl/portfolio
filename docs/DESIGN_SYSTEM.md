@@ -34,7 +34,7 @@ All in `v3/tokens.css`, declared in `@theme static`. Tailwind v4 turns them into
 - Colour: `--color-page`, `--color-page-alt`, `--color-surface`, `--color-ink`, `--color-muted`, `--color-line`,
   `--color-brand` (`#55a1f5`), `--color-brand-ink`, `--color-on-brand` (text on the blue, `#141413`),
   `--color-navbar-*` (theme-specific navbar surface, text, active state and hover),
-  `--color-learn-more-hover-*` (theme-specific button sweep and foreground),
+  `--navbar-learn-more-hover-*` (theme-specific button sweep and foreground),
   `--color-action-blue`, `--color-night` (the black blocks).
 - Fonts: `--font-sans` (Geist, local), `--font-serif` (Source Serif 4; change the serif in that one line).
 - Radius: `--radius-sharp` (2 px) and `--radius-small` (4 px) for the editorial look; `--radius-pill` for the navbar
