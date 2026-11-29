@@ -3,7 +3,7 @@
 // (0 = pilule, 1 = menu ouvert, avec un petit rebond de ressort). Les entrées apparaissent une par une.
 // Utilisé par Navbar (la pilule porte alors son propre fond) et par MorphNavbar (le fond est celui de la
 // navbar qui voyage : la taille y est pilotée par MorphNavbar, avec les mêmes mesures).
-import { useLayoutEffect, useRef, type ReactElement } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactElement } from 'react'
 import { motion, useMotionValue, useTransform, type MotionStyle } from 'framer-motion'
 import { LuChevronDown } from 'react-icons/lu'
 import type { CompactMenuState } from '../../hooks/useCompactMenu'
@@ -54,6 +54,7 @@ function CompactMenu({
   const pillProbeRef = useRef<HTMLSpanElement>(null)
   const listProbeRef = useRef<HTMLUListElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const compactRef = useRef<HTMLDivElement>(null)
   const geometry = useRef<MenuGeometry | null>(null)
   // Change à chaque mesure, pour recalculer les tailles ci-dessous
   const tick = useMotionValue(0)
@@ -84,6 +85,25 @@ function CompactMenu({
     return () => window.removeEventListener('resize', measure)
   }, [currentLabel, sections, tick, onMeasured])
 
+  // Menu ouvert : clic à l'extérieur ou défilement de la page le referme.
+  useEffect(() => {
+    if (!menu.isOpen) return
+
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!(event.target instanceof Node) || compactRef.current?.contains(event.target)) return
+      menu.close()
+    }
+    const closeOnScroll = () => menu.close()
+
+    document.addEventListener('pointerdown', closeOnOutsidePointer, true)
+    window.addEventListener('scroll', closeOnScroll, { passive: true })
+
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsidePointer, true)
+      window.removeEventListener('scroll', closeOnScroll)
+    }
+  }, [menu.isOpen, menu.close])
+
   // Taille de la pilule qui devient menu (Navbar seulement). Tant que rien n'est mesuré : taille automatique.
   const width = useTransform([menu.expand, tick], ([amount]: number[]) => {
     const current = geometry.current
@@ -106,6 +126,7 @@ function CompactMenu({
 
   return (
     <motion.div
+      ref={compactRef}
       className={cn('site-nav__compact', isSelfSized && 'is-self-sized', menu.opensUp && 'opens-up')}
       style={{ ...sizeStyle, ...style }}
       inert={inert}
