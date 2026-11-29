@@ -114,6 +114,7 @@ html.snap-home footer {
   font-size: 1.1rem;
   font-weight: 600;
   white-space: nowrap;
+  background-color: var(--color-navbar-background);
   /* translate : recentre le bouton (-50 %) et le descend de la moitié de sa hauteur (50 %) */
   transform: translate(-50%, 50%);
 }
@@ -127,12 +128,11 @@ html.snap-home footer {
   transform: translate(-50%, calc(50% - 1px));
 }
 
-/* « Learn more » : au survol, un fond blanc se déploie de GAUCHE à DROITE comme un rideau et le texte passe au bleu
-   nuit (~300 ms, ease-out). Le fond est une image (dégradé uni) dont on anime la largeur : background-size 0 % → 100 %.
-   S'applique au vrai bouton (.site-nav__learn, dans la navbar qui voyage) et à son équivalent sans animation. */
+/* « Learn more » : le fond du thème se déploie de GAUCHE à DROITE ; le texte garde un contraste lisible pendant le mouvement.
+   Le fond est une image dont on anime la largeur : background-size 0 % → 100 %. La navbar et son bouton équivalent partagent l'effet. */
 .site-nav__learn,
 .landing-hero__cta {
-  background-image: linear-gradient(#ffffff, #ffffff);
+  background-image: var(--color-learn-more-hover-background);
   background-repeat: no-repeat;
   background-position: left center;
   background-size: 0% 100%;
@@ -143,7 +143,7 @@ html.snap-home footer {
 .site-nav__learn:focus-visible,
 .landing-hero__cta:hover,
 .landing-hero__cta:focus-visible {
-  color: var(--color-on-brand-hover);
+  color: var(--color-learn-more-hover-foreground);
   background-size: 100% 100%;
 }
 
