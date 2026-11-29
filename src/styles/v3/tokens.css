@@ -71,6 +71,8 @@
   --color-navbar-active-background: #0b3d75;
   --color-navbar-active-foreground: #ffffff;
   --color-navbar-hover: color-mix(in srgb, #000000 14%, transparent);
+  --color-learn-more-hover-background: linear-gradient(#0b3d75, #0b3d75);
+  --color-learn-more-hover-foreground: #ffffff;
   /* Texte des boutons pleins au survol : bleu nuit fixe (le même que l'onglet actif de la navbar), clair comme sombre */
   --color-on-brand-hover: #0b3d75;
   /* Bleu d'action (contour et texte du bouton « Research ») : assez foncé pour lire du texte dessus en clair (4,7:1) ;
@@ -102,6 +104,8 @@
   --color-navbar-active-background: color-mix(in srgb, #ffffff 62%, var(--color-brand));
   --color-navbar-active-foreground: #0b3d75;
   --color-navbar-hover: color-mix(in srgb, #ffffff 22%, transparent);
+  --color-learn-more-hover-background: linear-gradient(#ffffff, #ffffff);
+  --color-learn-more-hover-foreground: var(--color-on-brand-hover);
 
   --shadow-pill: 0 4px 14px rgba(0, 0, 0, 0.5);
   --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.4);
