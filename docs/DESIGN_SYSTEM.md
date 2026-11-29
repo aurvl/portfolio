@@ -33,6 +33,7 @@ All in `v3/tokens.css`, declared in `@theme static`. Tailwind v4 turns them into
 
 - Colour: `--color-page`, `--color-page-alt`, `--color-surface`, `--color-ink`, `--color-muted`, `--color-line`,
   `--color-brand` (`#55a1f5`), `--color-brand-ink`, `--color-on-brand` (text on the blue, `#141413`),
+  `--color-navbar-*` (theme-specific navbar surface, text, active state and hover),
   `--color-action-blue`, `--color-night` (the black blocks).
 - Fonts: `--font-sans` (Geist, local), `--font-serif` (Source Serif 4; change the serif in that one line).
 - Radius: `--radius-sharp` (2 px) and `--radius-small` (4 px) for the editorial look; `--radius-pill` for the navbar
@@ -46,7 +47,7 @@ All in `v3/tokens.css`, declared in `@theme static`. Tailwind v4 turns them into
 `:root[data-theme='dark']` in `tokens.css` redefines the same variables, so classes do not change. Rules:
 
 - Text must reach WCAG AA: 4.5:1 for normal text, 3:1 for large text (24 px, or 18.7 px bold).
-- Text on the blue brand colour uses `--color-on-brand` (dark). White on `#55a1f5` is only 2.7:1.
+- Text on the blue brand colour uses `--color-on-brand` (dark). White on `#55a1f5` is only 2.7:1; the navbar uses its own darker light-theme blue to keep white text above AA.
 - Text placed on a photo needs a gradient or veil under it (see `featured-cover__caption`).
 - Colours written for dark only (light green, light red) need a dark counterpart under `[data-theme='light']`
   (see the "done / avoid" lists in `markdown.css`).
@@ -64,8 +65,9 @@ All in `v3/tokens.css`, declared in `@theme static`. Tailwind v4 turns them into
 - **Buttons** (`ui/Button.tsx`): `solid` (one per screen), `line` and `link` are the editorial variants. The
   default `primary`, and `secondary`, `outline`, `pill`, are the older look, still used by the landing "Learn more"
   button. It renders an `<a>` when given `href`, otherwise a `<button>`.
-- **Navbar**: blue pill with dark text; the active tab is a lighter blue. On the homepage it grows out of the
-  "Learn more" button (`MorphNavbar`); on mobile and tablet it is a compact menu (`CompactMenu`).
+- **Navbar**: its surface and text use theme-specific colours for readable contrast: white on a deeper blue in light mode,
+  dark text on the existing bright blue in dark mode. The active tab follows the same contrast rule. On the homepage it
+  grows out of the "Learn more" button (`MorphNavbar`); on mobile and tablet it is a compact menu (`CompactMenu`).
 - **Cards**: thin line, sharp corners, serif title, rectangular domain label. A "stretched link" (`::after`) makes
   the whole card clickable, so its focus ring is drawn on `::after` too.
 - **Icons**: `react-icons/fi` for UI icons.
