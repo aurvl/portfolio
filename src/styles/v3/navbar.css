@@ -51,7 +51,7 @@
   font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--color-on-brand);
+  color: var(--color-navbar-foreground);
   text-decoration: none;
   cursor: pointer;
   background: transparent;
@@ -61,19 +61,19 @@
 }
 
 .site-nav__link:hover {
-  background: color-mix(in srgb, #ffffff 22%, transparent);
+  background: var(--color-navbar-hover);
 }
 
-/* Onglet actif : bleu clair, texte bleu nuit fixe (lisible en clair comme en sombre) */
+/* Onglet actif : la couleur du texte et du fond suit le contraste du thème. */
 .site-nav__link.is-active {
-  color: #0b3d75;
-  background: color-mix(in srgb, #ffffff 62%, var(--color-brand));
+  color: var(--color-navbar-active-foreground);
+  background: var(--color-navbar-active-background);
 }
 
 .site-nav__link:focus-visible,
 .site-nav__menu-button:focus-visible,
 .site-nav__panel-link:focus-visible {
-  outline: 2px solid var(--color-on-brand);
+  outline: 2px solid var(--color-navbar-foreground);
   outline-offset: 2px;
 }
 
@@ -91,7 +91,7 @@
 
 /* Dans la navbar classique, la pilule porte son propre fond et son ombre (dans MorphNavbar, ce sont ceux de la navbar) */
 .site-nav__compact.is-self-sized {
-  background: var(--color-brand);
+  background: var(--color-navbar-background);
   box-shadow: var(--shadow-pill);
 }
 
@@ -105,7 +105,7 @@
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-on-brand);
+  color: var(--color-navbar-foreground);
   white-space: nowrap;
   cursor: pointer;
   background: transparent;
@@ -135,7 +135,7 @@
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-on-brand);
+  color: var(--color-navbar-foreground);
   text-align: left;
   text-decoration: none;
   white-space: nowrap;
@@ -146,8 +146,8 @@
 }
 
 .site-nav__panel-link.is-active {
-  color: #0b3d75;
-  background: color-mix(in srgb, #ffffff 62%, var(--color-brand));
+  color: var(--color-navbar-active-foreground);
+  background: var(--color-navbar-active-background);
 }
 
 /* Copies invisibles (pilule fermée et liste ouverte), uniquement pour mesurer leur taille naturelle */
@@ -192,7 +192,7 @@
   .site-nav__pill {
     display: block;
     padding: 0.35rem 0.5rem;
-    background: var(--color-brand);
+    background: var(--color-navbar-background);
     border-radius: var(--radius-pill);
     box-shadow: var(--shadow-pill);
   }
@@ -213,7 +213,7 @@
 
 .site-nav--morph {
   /* Même fond, même forme et même ombre que le bouton « Learn more » d'origine (et que la navbar) */
-  background: var(--color-brand);
+  background: var(--color-navbar-background);
   box-shadow: var(--shadow-pill);
 }
 
@@ -243,7 +243,7 @@
   font-family: var(--font-sans);
   font-weight: 600;
   line-height: 1.2;
-  color: var(--color-on-brand);
+  color: var(--color-navbar-foreground);
   white-space: nowrap;
   cursor: pointer;
   background: transparent;
@@ -252,7 +252,7 @@
 }
 
 .site-nav__learn:focus-visible {
-  outline: 2px solid var(--color-on-brand);
+  outline: 2px solid var(--color-navbar-foreground);
   outline-offset: -4px;
 }
 
