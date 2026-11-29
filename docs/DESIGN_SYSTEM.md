@@ -48,7 +48,7 @@ All in `v3/tokens.css`, declared in `@theme static`. Tailwind v4 turns them into
 `:root[data-theme='dark']` in `tokens.css` redefines the same variables, so classes do not change. Rules:
 
 - Text must reach WCAG AA: 4.5:1 for normal text, 3:1 for large text (24 px, or 18.7 px bold).
-- Text on the blue brand colour uses `--color-on-brand` (dark). White on `#55a1f5` is only 2.7:1; the navbar uses its own darker light-theme blue to keep white text above AA.
+- Text on the blue brand colour uses `--color-on-brand` (dark). The navbar keeps the same `#55a1f5` surface in both themes; its light-theme labels are white by design.
 - Text placed on a photo needs a gradient or veil under it (see `featured-cover__caption`).
 - Colours written for dark only (light green, light red) need a dark counterpart under `[data-theme='light']`
   (see the "done / avoid" lists in `markdown.css`).
@@ -66,11 +66,11 @@ All in `v3/tokens.css`, declared in `@theme static`. Tailwind v4 turns them into
 - **Buttons** (`ui/Button.tsx`): `solid` (one per screen), `line` and `link` are the editorial variants. The
   default `primary`, and `secondary`, `outline`, `pill`, are the older look, still used by the landing "Learn more"
   button. It renders an `<a>` when given `href`, otherwise a `<button>`.
-- **Navbar**: its surface and text use theme-specific colours for readable contrast: white on a deeper blue in light mode,
-  dark text on the existing bright blue in dark mode. The active tab follows the same contrast rule. On the homepage it
-  grows out of the "Learn more" button (`MorphNavbar`); the light-theme hover sweeps the dark theme's page background
-  (`#121418`) under white text, while the dark theme keeps its white sweep and dark text. On mobile and tablet it is a
-  compact menu (`CompactMenu`).
+- **Navbar**: the surface keeps the same brand blue (`#55a1f5`) in both themes. Light mode uses white labels; dark mode uses
+  dark labels. The active tab is dark blue with white text in light mode. On the homepage the navbar grows out of the
+  "Learn more" button (`MorphNavbar`); its light-theme hover sweeps the dark theme's page background (`#121418`) under
+  white text, while dark mode keeps its white sweep and dark text. On mobile and tablet, the compact menu closes on Escape,
+  an outside pointer press, or page scroll (`CompactMenu`).
 - **Cards**: thin line, sharp corners, serif title, rectangular domain label. A "stretched link" (`::after`) makes
   the whole card clickable, so its focus ring is drawn on `::after` too.
 - **Icons**: `react-icons/fi` for UI icons.

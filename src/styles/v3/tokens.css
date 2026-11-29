@@ -65,8 +65,8 @@
   --radius-sharp: 2px;
   --radius-small: 4px;
   --color-on-brand: #141413;
-  /* La navbar clair utilise un bleu plus foncé pour conserver un texte blanc lisible. */
-  --color-navbar-background: #1d6fd1;
+  /* Même bleu de marque pour la surface de la navbar dans les deux thèmes. */
+  --color-navbar-background: var(--color-brand);
   --color-navbar-foreground: #ffffff;
   --color-navbar-active-background: #0b3d75;
   --color-navbar-active-foreground: #ffffff;
